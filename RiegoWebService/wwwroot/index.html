@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de Riego</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Web Service MySQL</p>
+      <h1>Panel de registros del sistema de riego</h1>
+    </div>
+    <div class="service-status" id="serviceStatus">
+      <span class="dot"></span>
+      <span>Conectando...</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="metrics" aria-label="Resumen">
+      <article class="metric">
+        <span>Total</span>
+        <strong id="totalCount">0</strong>
+      </article>
+      <article class="metric">
+        <span>Ultima humedad</span>
+        <strong id="lastHumidity">--</strong>
+      </article>
+      <article class="metric">
+        <span>Ultima distancia</span>
+        <strong id="lastDistance">--</strong>
+      </article>
+      <article class="metric">
+        <span>Ultimo motivo</span>
+        <strong id="lastReason">--</strong>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <form class="panel form-panel" id="recordForm">
+        <div class="panel-heading">
+          <div>
+            <h2 id="formTitle">Nuevo registro</h2>
+            <p>CRUD manual para los datos guardados en MySQL.</p>
+          </div>
+          <button type="button" class="ghost-button" id="clearButton">Limpiar</button>
+        </div>
+
+        <input type="hidden" id="recordId">
+
+        <label>
+          Contraseña usada
+          <input type="text" id="loginPassword" value="123" required>
+        </label>
+
+        <label>
+          Fecha y hora de inicio
+          <input type="datetime-local" id="systemStartedAt" required>
+        </label>
+
+        <label>
+          Inicio del riego
+          <select id="irrigationStartedBy">
+            <option value="deteccion_movimiento">Deteccion de movimiento</option>
+            <option value="tierra_seca">Tierra seca</option>
+            <option value="detenido">Detenido</option>
+            <option value="sin_datos">Sin datos</option>
+          </select>
+        </label>
+
+        <div class="two-columns">
+          <label>
+            Humedad
+            <input type="number" id="humidityLevel" min="0" max="1023" placeholder="650">
+          </label>
+          <label>
+            Distancia cm
+            <input type="number" id="ultrasonicDistanceCm" min="0" placeholder="35">
+          </label>
+        </div>
+
+        <button type="submit" class="primary-button" id="saveButton">Guardar registro</button>
+        <p class="form-message" id="formMessage"></p>
+      </form>
+
+      <section class="panel table-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Registros</h2>
+            <p>Actualiza cada 5 segundos para mostrar lo que envia la app de escritorio.</p>
+          </div>
+          <button type="button" class="ghost-button" id="refreshButton">Actualizar</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Inicio</th>
+                <th>Motivo</th>
+                <th>Humedad</th>
+                <th>Distancia</th>
+                <th>Creado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody">
+              <tr>
+                <td colspan="7" class="empty">Cargando registros...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
